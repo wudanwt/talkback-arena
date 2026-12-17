@@ -11,3 +11,9 @@ __pycache__/
 .env.*
 !.env.example
 .DS_Store
+
+# Cocos runtime textures are reproducibly generated from original source assets
+client/cocos/assets/resources/art/
+client/cocos/assets/resources/art.meta
+client/cocos/assets/resources/art_v2/
+client/cocos/assets/resources/art_v2.meta

@@ -20,3 +20,8 @@ v0.2 工程开发原型：已加入 Cocos Creator 3.8.8 目标版本的工程初
 - [Cocos 工程启动](client/cocos/README.md)
 - [本地服务启动](server/README.md)
 - [CI](.github/workflows/ci.yml)
+
+## v0.3 美术落地
+- [8张已校验高清原画](assets/original/README.md)
+- [运行素材构建](tools/prepare_original_art.py)：20张独立表情头像和1张职场背景，可复现生成，Cocos 优先加载原画，缺少则回退旧矢量资产。
+- 未经 Cocos 实机验证；全身拆件、骨骼动画、其他角色及场景尚待制作。

@@ -1,7 +1,7 @@
 """Export original SVG sources into Cocos resources; run from any cwd."""
 from pathlib import Path
 import json
-import shutil
+from prepare_original_art import main as prepare_original
 import cairosvg
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "client/cocos/assets/resources"
@@ -14,6 +14,7 @@ def main():
         dst = RES / "art" / Path(item["path"]).with_suffix(".png")
         dst.parent.mkdir(parents=True, exist_ok=True)
         cairosvg.svg2png(url=str(src), write_to=str(dst))
+    prepare_original()
     payload = {key: json.loads((ROOT / "content" / (key + ".json")).read_text()) for key in ("scenarios", "npcs")}
     (RES / "content.json").write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
     print("Exported", sum(i["type"] != "concept" for i in manifest["assets"]), "runtime textures")
