@@ -1,0 +1,48 @@
+name: Assemble original art
+on:
+  push:
+    branches: [main]
+    paths: ['assets/.art-transfer/manifest.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: assemble-art-main
+  cancel-in-progress: false
+jobs:
+  assemble:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Reassemble and verify exact PNG bytes
+        run: |
+          python - <<'PY'
+          import json, hashlib, pathlib, struct, shutil
+          root=pathlib.Path('assets')
+          stage=root/'.art-transfer'
+          manifest=json.loads((stage/'manifest.json').read_text())
+          target=root/'original'
+          for a in manifest:
+              data=b''.join(pathlib.Path(p['path']).read_bytes() for p in a['parts'])
+              assert len(data)==a['size'], a['id']
+              assert hashlib.sha256(data).hexdigest()==a['sha256'], a['id']
+              assert data[:8]==b'\x89PNG\r\n\x1a\n', a['id']
+              assert struct.unpack('>II',data[16:24])==(a['width'],a['height']), a['id']
+              dest=target/a['path']
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              dest.write_bytes(data)
+          clean=[{k:v for k,v in a.items() if k!='parts'} for a in manifest]
+          (target/'manifest.json').write_text(json.dumps({'version':'0.2','assets':clean},ensure_ascii=False,indent=2)+'\n')
+          shutil.rmtree(stage)
+          print('Verified',len(clean),'original PNGs')
+          PY
+      - name: Commit verified assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets
+          git commit -m "Add eight verified original PNG art assets"
+          git push origin HEAD:main

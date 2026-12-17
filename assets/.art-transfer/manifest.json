@@ -1,0 +1,218 @@
+[
+  {
+    "id": "art-direction",
+    "path": "concept/art-direction.png",
+    "width": 1448,
+    "height": 1086,
+    "size": 3259089,
+    "sha256": "62b52a2980eb808f69ccd8b817177abccdf49672fe41836663792b5604474122",
+    "alpha": false,
+    "status": "concept-source",
+    "parts": [
+      {
+        "sha": "51d448cb80e58dc7b66fcb7e18f710ba63f25806",
+        "path": "assets/.art-transfer/art-direction/000.part"
+      },
+      {
+        "sha": "25f097c26f53ebbb6e78c71dfe3f5de59005ceb4",
+        "path": "assets/.art-transfer/art-direction/001.part"
+      },
+      {
+        "sha": "5717b689c40241e3d80e7b270009f172368c508e",
+        "path": "assets/.art-transfer/art-direction/002.part"
+      },
+      {
+        "sha": "d01cc72dd5599eb5cc84d80b8006c29c19986704",
+        "path": "assets/.art-transfer/art-direction/003.part"
+      },
+      {
+        "sha": "7660bc70fa75f3c199b536d6bab973aad29de893",
+        "path": "assets/.art-transfer/art-direction/004.part"
+      }
+    ]
+  },
+  {
+    "id": "player",
+    "path": "characters/player_a/concept-sheet.png",
+    "width": 1086,
+    "height": 1448,
+    "size": 2248241,
+    "sha256": "9d51ea502cd271137f97f4ffdfbc077c65327c999ca7460f0294595fc4b7fcbe",
+    "alpha": true,
+    "status": "concept-source",
+    "parts": [
+      {
+        "sha": "0bbaffb0940878ff72261e7aa98b5d214a4983cf",
+        "path": "assets/.art-transfer/player/000.part"
+      },
+      {
+        "sha": "ddf6fe5b259a5d13082f58af53be0c5146be9113",
+        "path": "assets/.art-transfer/player/001.part"
+      },
+      {
+        "sha": "a5ed11e7254e15a890e4a889ffb0f40630f3de62",
+        "path": "assets/.art-transfer/player/002.part"
+      }
+    ]
+  },
+  {
+    "id": "boss",
+    "path": "characters/boss/concept-sheet.png",
+    "width": 1086,
+    "height": 1448,
+    "size": 1933780,
+    "sha256": "f4988000d07ac510d070af37a81ab92bd4216651326d70655b3cae7ada55abe2",
+    "alpha": true,
+    "status": "concept-source",
+    "parts": [
+      {
+        "sha": "5381af2a2bbe29ddf89151a4a5bdd826e0f70bc7",
+        "path": "assets/.art-transfer/boss/000.part"
+      },
+      {
+        "sha": "04067681cbaa35d77de27d4b83998e3327ddf84b",
+        "path": "assets/.art-transfer/boss/001.part"
+      },
+      {
+        "sha": "53a6176498d3619241a92b399668618c7e2f9457",
+        "path": "assets/.art-transfer/boss/002.part"
+      }
+    ]
+  },
+  {
+    "id": "blamer",
+    "path": "characters/blamer/concept-sheet.png",
+    "width": 1086,
+    "height": 1448,
+    "size": 1898823,
+    "sha256": "d3276b821f308b43baad41d2ecaa9901096a2bd7bbde42babd566d8787997b45",
+    "alpha": true,
+    "status": "concept-source",
+    "parts": [
+      {
+        "sha": "6bb79c9551897297ebb9c8a255c51d7ae5445a14",
+        "path": "assets/.art-transfer/blamer/000.part"
+      },
+      {
+        "sha": "42979b9be2a8ef4d397f77a599c0b4864f03a474",
+        "path": "assets/.art-transfer/blamer/001.part"
+      },
+      {
+        "sha": "16105d2f817b4bcb8680e9c67ea097da51a135a6",
+        "path": "assets/.art-transfer/blamer/002.part"
+      }
+    ]
+  },
+  {
+    "id": "relative",
+    "path": "characters/relative/concept-sheet.png",
+    "width": 1086,
+    "height": 1448,
+    "size": 2562086,
+    "sha256": "8a005a4b409eb25a05687d82b188728637138170f3f521b67d24fbd634afaf48",
+    "alpha": true,
+    "status": "concept-source",
+    "parts": [
+      {
+        "sha": "696fc08d9f3e3f725e67586ea1e1ba9ae0c4c6da",
+        "path": "assets/.art-transfer/relative/000.part"
+      },
+      {
+        "sha": "d123fc8beafa6eaebc164f2c4682bfba213793c1",
+        "path": "assets/.art-transfer/relative/001.part"
+      },
+      {
+        "sha": "14fb3215044ef29bc0738a16bb0c53fb7330de16",
+        "path": "assets/.art-transfer/relative/002.part"
+      },
+      {
+        "sha": "158ef2574d3bc6b1187c0b900dec7545a12abb04",
+        "path": "assets/.art-transfer/relative/003.part"
+      }
+    ]
+  },
+  {
+    "id": "host",
+    "path": "characters/host/concept-sheet.png",
+    "width": 1086,
+    "height": 1448,
+    "size": 2077882,
+    "sha256": "b42ab9734475b88e8d3021b653c2f028cb8f944d83682bbc85c5ba8e050d32f9",
+    "alpha": true,
+    "status": "concept-source",
+    "parts": [
+      {
+        "sha": "ff894b0a947bb0c9cb2efc02ce6dcd5f04028c47",
+        "path": "assets/.art-transfer/host/000.part"
+      },
+      {
+        "sha": "ecfda1f25cb502a466429e0f0aa0f2a32991094e",
+        "path": "assets/.art-transfer/host/001.part"
+      },
+      {
+        "sha": "b7019dc7d4384ac4bedd1f00a5c30684829fef0a",
+        "path": "assets/.art-transfer/host/002.part"
+      }
+    ]
+  },
+  {
+    "id": "office",
+    "path": "scenes/office.png",
+    "width": 1672,
+    "height": 941,
+    "size": 2689103,
+    "sha256": "59f45fcaba707f307d0466ee2a4b7bd8887d2774d8fe1079b9a2bd20d19e20b9",
+    "alpha": false,
+    "status": "concept-source",
+    "parts": [
+      {
+        "sha": "2998dc3ec0e91ed1a377a1e3b8f463b79ec9a15b",
+        "path": "assets/.art-transfer/office/000.part"
+      },
+      {
+        "sha": "0f62ca2acbea7edec15ebe3d89972014d0e68385",
+        "path": "assets/.art-transfer/office/001.part"
+      },
+      {
+        "sha": "ba2f45efab90d33dbaf6054ad1b97109c2e3ffb6",
+        "path": "assets/.art-transfer/office/002.part"
+      },
+      {
+        "sha": "63901cf5ca622090649585e219645f9d2a37a9eb",
+        "path": "assets/.art-transfer/office/003.part"
+      }
+    ]
+  },
+  {
+    "id": "splash",
+    "path": "ui/splash-concept.png",
+    "width": 941,
+    "height": 1672,
+    "size": 3419539,
+    "sha256": "f8ae32fe911d82c33b0c0cb00dd7ebb9c16e18af5c9c3109ab81f3b90f9b3354",
+    "alpha": false,
+    "status": "concept-source",
+    "parts": [
+      {
+        "sha": "6a8a9b1ca3bc22daf51c53fba52c56c54c184fac",
+        "path": "assets/.art-transfer/splash/000.part"
+      },
+      {
+        "sha": "8fba8c3733dcf1cffb987252770b793500d1fa47",
+        "path": "assets/.art-transfer/splash/001.part"
+      },
+      {
+        "sha": "62756c55073ab9067b0cf65cfb892f9f2be54834",
+        "path": "assets/.art-transfer/splash/002.part"
+      },
+      {
+        "sha": "1822dbfb3f9c21f4a232c5a9bf72f1b637534e42",
+        "path": "assets/.art-transfer/splash/003.part"
+      },
+      {
+        "sha": "c83ff666df68b66e3468044bed5a7b5e5dbf490d",
+        "path": "assets/.art-transfer/splash/004.part"
+      }
+    ]
+  }
+]
