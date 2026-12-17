@@ -1,1 +1,17 @@
-# talkback-arena
+# 大家一起来找茬 / Talkback Arena
+
+嘴上不吃亏，做人有分寸。一个 AI 原生语音语言博弈 2D 游戏，不是找不同，也不是骂人比赛。
+
+## 设计索引
+- [游戏策划 GDD](docs/GDD.md) / [核心玩法与数值](docs/GAMEPLAY.md) / [叙事与关卡](docs/NARRATIVE.md)
+- [美术设定](docs/ART_BIBLE.md) / [交互设计](docs/UX.md) / [素材目录](assets/README.md)
+- [技术架构](docs/ARCHITECTURE.md) / [多平台适配](docs/PLATFORMS.md) / [AI设计](docs/AI_DESIGN.md) / [数据协议](docs/PROTOCOL.md)
+- [质量验收](docs/QA.md) / [开发任务](TODO.md) / [代理协作](AGENTS.md)
+- [NPC人格库](content/npcs.json) / [关卡库](content/scenarios.json) / [评分规则](content/rubric.json)
+- [角色原画总览](assets/concept/cast-sheet.svg) / [职场战斗概念](assets/concept/battle-office.svg)
+
+## 技术决定
+Cocos Creator 3.x + TypeScript，微信小游戏优先，同时面向 Web、iOS、Android；具体编辑器版本在建立工程时锁定。拒绝绑定单一平台或单一 AI 服务。后端 FastAPI，支持可替换 ASR、LLM、TTS 和二狗 Agent Harness 适配。小程序产品入口与微信小游戏是不同发布形态，普通小程序壳不等同于小游戏引擎运行环境。
+
+## 状态
+v0.1 设计资料、内容数据、原创 SVG 矢量原画初稿；尚未建立可运行 Cocos 工程，未实测平台录音、构建、模型调用、动画及正式美术品质。数据与评分为设计初值，不是实证指标。

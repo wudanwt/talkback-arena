@@ -1,0 +1,649 @@
+{
+  "version": "0.1",
+  "sourceFormat": "SVG",
+  "runtimeFormat": "PNG/atlas after verified export",
+  "assets": [
+    {
+      "path": "characters/boss/neutral.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "neutral"
+    },
+    {
+      "path": "characters/boss/annoyed.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "annoyed"
+    },
+    {
+      "path": "characters/boss/surprised.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "surprised"
+    },
+    {
+      "path": "characters/boss/smile.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "smile"
+    },
+    {
+      "path": "characters/blamer/neutral.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "neutral"
+    },
+    {
+      "path": "characters/blamer/annoyed.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "annoyed"
+    },
+    {
+      "path": "characters/blamer/surprised.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "surprised"
+    },
+    {
+      "path": "characters/blamer/smile.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "smile"
+    },
+    {
+      "path": "characters/sarcastic/neutral.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "neutral"
+    },
+    {
+      "path": "characters/sarcastic/annoyed.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "annoyed"
+    },
+    {
+      "path": "characters/sarcastic/surprised.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "surprised"
+    },
+    {
+      "path": "characters/sarcastic/smile.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "smile"
+    },
+    {
+      "path": "characters/moralist/neutral.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "neutral"
+    },
+    {
+      "path": "characters/moralist/annoyed.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "annoyed"
+    },
+    {
+      "path": "characters/moralist/surprised.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "surprised"
+    },
+    {
+      "path": "characters/moralist/smile.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "smile"
+    },
+    {
+      "path": "characters/arguer/neutral.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "neutral"
+    },
+    {
+      "path": "characters/arguer/annoyed.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "annoyed"
+    },
+    {
+      "path": "characters/arguer/surprised.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "surprised"
+    },
+    {
+      "path": "characters/arguer/smile.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "smile"
+    },
+    {
+      "path": "characters/director/neutral.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "neutral"
+    },
+    {
+      "path": "characters/director/annoyed.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "annoyed"
+    },
+    {
+      "path": "characters/director/surprised.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "surprised"
+    },
+    {
+      "path": "characters/director/smile.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "smile"
+    },
+    {
+      "path": "characters/credit/neutral.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "neutral"
+    },
+    {
+      "path": "characters/credit/annoyed.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "annoyed"
+    },
+    {
+      "path": "characters/credit/surprised.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "surprised"
+    },
+    {
+      "path": "characters/credit/smile.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "smile"
+    },
+    {
+      "path": "characters/relative/neutral.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "neutral"
+    },
+    {
+      "path": "characters/relative/annoyed.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "annoyed"
+    },
+    {
+      "path": "characters/relative/surprised.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "surprised"
+    },
+    {
+      "path": "characters/relative/smile.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "smile"
+    },
+    {
+      "path": "characters/borrower/neutral.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "neutral"
+    },
+    {
+      "path": "characters/borrower/annoyed.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "annoyed"
+    },
+    {
+      "path": "characters/borrower/surprised.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "surprised"
+    },
+    {
+      "path": "characters/borrower/smile.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "smile"
+    },
+    {
+      "path": "characters/host/neutral.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "neutral"
+    },
+    {
+      "path": "characters/host/annoyed.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "annoyed"
+    },
+    {
+      "path": "characters/host/surprised.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "surprised"
+    },
+    {
+      "path": "characters/host/smile.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "smile"
+    },
+    {
+      "path": "characters/player_a/neutral.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "neutral"
+    },
+    {
+      "path": "characters/player_a/annoyed.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "annoyed"
+    },
+    {
+      "path": "characters/player_a/surprised.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "surprised"
+    },
+    {
+      "path": "characters/player_a/smile.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "smile"
+    },
+    {
+      "path": "characters/player_b/neutral.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "neutral"
+    },
+    {
+      "path": "characters/player_b/annoyed.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "annoyed"
+    },
+    {
+      "path": "characters/player_b/surprised.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "surprised"
+    },
+    {
+      "path": "characters/player_b/smile.svg",
+      "width": 256,
+      "height": 320,
+      "type": "character",
+      "anchor": [
+        128,
+        300
+      ],
+      "expression": "smile"
+    },
+    {
+      "path": "scenes/office.svg",
+      "width": 1600,
+      "height": 900,
+      "type": "background"
+    },
+    {
+      "path": "scenes/home.svg",
+      "width": 1600,
+      "height": 900,
+      "type": "background"
+    },
+    {
+      "path": "scenes/cafe.svg",
+      "width": 1600,
+      "height": 900,
+      "type": "background"
+    },
+    {
+      "path": "ui/mic.svg",
+      "width": 64,
+      "height": 64,
+      "type": "icon"
+    },
+    {
+      "path": "ui/stop.svg",
+      "width": 64,
+      "height": 64,
+      "type": "icon"
+    },
+    {
+      "path": "ui/play.svg",
+      "width": 64,
+      "height": 64,
+      "type": "icon"
+    },
+    {
+      "path": "ui/map.svg",
+      "width": 64,
+      "height": 64,
+      "type": "icon"
+    },
+    {
+      "path": "ui/skills.svg",
+      "width": 64,
+      "height": 64,
+      "type": "icon"
+    },
+    {
+      "path": "ui/settings.svg",
+      "width": 64,
+      "height": 64,
+      "type": "icon"
+    },
+    {
+      "path": "ui/chat.svg",
+      "width": 64,
+      "height": 64,
+      "type": "icon"
+    },
+    {
+      "path": "ui/shield.svg",
+      "width": 64,
+      "height": 64,
+      "type": "icon"
+    },
+    {
+      "path": "ui/retry.svg",
+      "width": 64,
+      "height": 64,
+      "type": "icon"
+    },
+    {
+      "path": "ui/exit.svg",
+      "width": 64,
+      "height": 64,
+      "type": "icon"
+    },
+    {
+      "path": "ui/volume.svg",
+      "width": 64,
+      "height": 64,
+      "type": "icon"
+    },
+    {
+      "path": "ui/text.svg",
+      "width": 64,
+      "height": 64,
+      "type": "icon"
+    },
+    {
+      "path": "concept/cast-sheet.svg",
+      "width": 1200,
+      "height": 1120,
+      "type": "concept"
+    },
+    {
+      "path": "concept/battle-office.svg",
+      "width": 720,
+      "height": 1280,
+      "type": "concept"
+    },
+    {
+      "path": "concept/world-map.svg",
+      "width": 720,
+      "height": 1000,
+      "type": "concept"
+    },
+    {
+      "path": "concept/palette.svg",
+      "width": 960,
+      "height": 500,
+      "type": "concept"
+    }
+  ]
+}

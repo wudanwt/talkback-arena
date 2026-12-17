@@ -1,0 +1,13 @@
+# Cocos generated and local folders
+client/cocos/library/
+client/cocos/temp/
+client/cocos/local/
+client/cocos/build/
+node_modules/
+dist/
+.venv/
+__pycache__/
+.env
+.env.*
+!.env.example
+.DS_Store

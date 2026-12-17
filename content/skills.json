@@ -1,0 +1,102 @@
+[
+  {
+    "id": "skill_1",
+    "name": "概念拆解",
+    "branch": "logic",
+    "unlock": {
+      "distinctScenarios": 3,
+      "evidenceRequired": true
+    },
+    "status": "draft"
+  },
+  {
+    "id": "skill_2",
+    "name": "话题归位",
+    "branch": "logic",
+    "unlock": {
+      "distinctScenarios": 3,
+      "evidenceRequired": true
+    },
+    "status": "draft"
+  },
+  {
+    "id": "skill_3",
+    "name": "证据追问",
+    "branch": "logic",
+    "unlock": {
+      "distinctScenarios": 3,
+      "evidenceRequired": true
+    },
+    "status": "draft"
+  },
+  {
+    "id": "skill_4",
+    "name": "绵里藏针",
+    "branch": "tact",
+    "unlock": {
+      "distinctScenarios": 3,
+      "evidenceRequired": true
+    },
+    "status": "draft"
+  },
+  {
+    "id": "skill_5",
+    "name": "幽默化解",
+    "branch": "tact",
+    "unlock": {
+      "distinctScenarios": 3,
+      "evidenceRequired": true
+    },
+    "status": "draft"
+  },
+  {
+    "id": "skill_6",
+    "name": "借力打力",
+    "branch": "tact",
+    "unlock": {
+      "distinctScenarios": 3,
+      "evidenceRequired": true
+    },
+    "status": "draft"
+  },
+  {
+    "id": "skill_7",
+    "name": "坚定拒绝",
+    "branch": "boundary",
+    "unlock": {
+      "distinctScenarios": 3,
+      "evidenceRequired": true
+    },
+    "status": "draft"
+  },
+  {
+    "id": "skill_8",
+    "name": "明确条件",
+    "branch": "boundary",
+    "unlock": {
+      "distinctScenarios": 3,
+      "evidenceRequired": true
+    },
+    "status": "draft"
+  },
+  {
+    "id": "skill_9",
+    "name": "退出求助",
+    "branch": "boundary",
+    "unlock": {
+      "distinctScenarios": 3,
+      "evidenceRequired": true
+    },
+    "status": "draft"
+  },
+  {
+    "id": "skill_10",
+    "name": "语言宗师",
+    "branch": "master",
+    "unlock": {
+      "distinctScenarios": 12,
+      "evidenceRequired": true
+    },
+    "status": "draft"
+  }
+]

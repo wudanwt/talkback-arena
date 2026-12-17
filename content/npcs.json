@@ -1,0 +1,172 @@
+[
+  {
+    "id": "boss",
+    "name": "画饼大师",
+    "region": "职场",
+    "goal": "以成长和团队为由争取额外投入",
+    "concession": "愿意明确优先级与补偿安排",
+    "tactic": "画饼",
+    "outfit": "suit",
+    "color": "#A8BDB0",
+    "variant": 0,
+    "expressionSet": [
+      "neutral",
+      "annoyed",
+      "surprised",
+      "smile"
+    ]
+  },
+  {
+    "id": "blamer",
+    "name": "甩锅侠",
+    "region": "职场",
+    "goal": "把责任转给别人",
+    "concession": "看到事实和分工证据时退让",
+    "tactic": "甩锅",
+    "outfit": "vest",
+    "color": "#C6A87F",
+    "variant": 1,
+    "expressionSet": [
+      "neutral",
+      "annoyed",
+      "surprised",
+      "smile"
+    ]
+  },
+  {
+    "id": "sarcastic",
+    "name": "阴阳怪气王",
+    "region": "社交",
+    "goal": "用暗示争取地位",
+    "concession": "对方点明实际诉求后可澄清",
+    "tactic": "阴阳怪气",
+    "outfit": "casual",
+    "color": "#B6A5BE",
+    "variant": 2,
+    "expressionSet": [
+      "neutral",
+      "annoyed",
+      "surprised",
+      "smile"
+    ]
+  },
+  {
+    "id": "moralist",
+    "name": "道德绑架师",
+    "region": "家庭",
+    "goal": "用人情换取服从",
+    "concession": "明确边界且保留关心时接受",
+    "tactic": "道德绑架",
+    "outfit": "cardigan",
+    "color": "#D6B993",
+    "variant": 3,
+    "expressionSet": [
+      "neutral",
+      "annoyed",
+      "surprised",
+      "smile"
+    ]
+  },
+  {
+    "id": "arguer",
+    "name": "抬杠宗师",
+    "region": "社交",
+    "goal": "维护自己的论点",
+    "concession": "明确共同事实或结束话题",
+    "tactic": "偷换概念",
+    "outfit": "casual",
+    "color": "#ABB6CE",
+    "variant": 4,
+    "expressionSet": [
+      "neutral",
+      "annoyed",
+      "surprised",
+      "smile"
+    ]
+  },
+  {
+    "id": "director",
+    "name": "强压型主管",
+    "region": "职场",
+    "goal": "确保交付并维持权威",
+    "concession": "明确风险与方案后接受协商",
+    "tactic": "权威施压",
+    "outfit": "suit",
+    "color": "#8F929A",
+    "variant": 5,
+    "expressionSet": [
+      "neutral",
+      "annoyed",
+      "surprised",
+      "smile"
+    ]
+  },
+  {
+    "id": "credit",
+    "name": "抢功同事",
+    "region": "职场",
+    "goal": "获得认可",
+    "concession": "看到协作记录后承认贡献",
+    "tactic": "抢功",
+    "outfit": "vest",
+    "color": "#B0C3C0",
+    "variant": 6,
+    "expressionSet": [
+      "neutral",
+      "annoyed",
+      "surprised",
+      "smile"
+    ]
+  },
+  {
+    "id": "relative",
+    "name": "热心亲戚",
+    "region": "家庭",
+    "goal": "了解隐私并推动人生选择",
+    "concession": "收到礼貌拒绝后转移话题",
+    "tactic": "比较施压",
+    "outfit": "cardigan",
+    "color": "#CFAD9B",
+    "variant": 7,
+    "expressionSet": [
+      "neutral",
+      "annoyed",
+      "surprised",
+      "smile"
+    ]
+  },
+  {
+    "id": "borrower",
+    "name": "人情借款人",
+    "region": "社交",
+    "goal": "获得帮助或借款",
+    "concession": "收到明确拒绝或其他帮助时结束",
+    "tactic": "情感施压",
+    "outfit": "casual",
+    "color": "#9FB8C8",
+    "variant": 8,
+    "expressionSet": [
+      "neutral",
+      "annoyed",
+      "surprised",
+      "smile"
+    ]
+  },
+  {
+    "id": "host",
+    "name": "酒桌劝说者",
+    "region": "社交",
+    "goal": "让聚会气氛一致",
+    "concession": "接受无酒精饮品或替代参与",
+    "tactic": "群体施压",
+    "outfit": "casual",
+    "color": "#CBA36D",
+    "variant": 9,
+    "expressionSet": [
+      "neutral",
+      "annoyed",
+      "surprised",
+      "smile"
+    ]
+  }
+]

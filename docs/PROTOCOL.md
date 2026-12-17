@@ -1,0 +1,14 @@
+# API 与结构化契约 v0.1（设计）
+POST /v1/sessions {scenarioId,profileId,mode,seed?} → {sessionId,revision,state,npcTurn}
+POST /v1/audio {sessionId,turnId,format} multipart → {audioId,transcript,confidence,needsConfirmation}
+POST /v1/sessions/{id}/turns {turnId,idempotencyKey,revision,text,audioId?} → {revision,state,judge,npcTurn?,finished}
+GET /v1/sessions/{id}/review → {outcome,scores,evidence,coach,skills,xp}
+DELETE /v1/sessions/{id} → 删除状态；GET/PUT /v1/profile；DELETE /v1/profile/data。
+可选 WebSocket /v1/events：tokenized session, seq, type, payload；断线用 lastSeq 恢复，HTTP 轮询作为兼容路径。
+## 类型
+Judge: dimensions: Record<logic|counter|tact|boundary|expression|reaction, number|null>; evidence: [{dimension,quote,reason}]; tactics:[{tag,quote}]; goalEvidence:[{goalId,quote,status}]; risk:{level,reason}; uncertainty:boolean。
+NpcTurn: {utterance,expression:neutral|annoyed|surprised|smile,animation, strategyTags, audioUrl?,concession?}。
+State: {turn,revision,phase,stance,relationship,pressure,goalFlags,finished,outcome?}。
+错误：401 未登录、403 无权、409 revision冲突、413 音频超限、422 格式/参数、429 限流、503 暂时不可用。统一 {code,message,retryable,traceId}。
+## 约束
+模型输出经 schema、枚举和长度验证，超时或畸形输出有限重试。客户端不可直接提交 XP/分数；重复 idempotencyKey 返回原结果；冲突先读取新状态。授权短期 audio URL，不记录明文密钥；每个会话只允许本人访问。实际 OpenAPI/JSON Schema 在实现时生成并契约测试。

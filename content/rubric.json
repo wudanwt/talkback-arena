@@ -1,0 +1,57 @@
+{
+  "version": "0.1",
+  "weights": {
+    "logic": 25,
+    "counter": 20,
+    "tact": 20,
+    "boundary": 15,
+    "expression": 10,
+    "reaction": 10
+  },
+  "reaction": "opt-in timed mode only; otherwise null and renormalize",
+  "findFaultIndex": {
+    "counter": 0.5,
+    "logic": 0.3,
+    "boundary": 0.2
+  },
+  "anchors": {
+    "logic": [
+      "无关或明显矛盾",
+      "回应但依据不足",
+      "事实与结论清晰"
+    ],
+    "counter": [
+      "未识别核心问题",
+      "部分识别",
+      "准确化解施压"
+    ],
+    "tact": [
+      "攻击人格",
+      "基本礼貌",
+      "分寸适合情境"
+    ],
+    "boundary": [
+      "未表达诉求",
+      "边界模糊",
+      "明确条件或选择"
+    ],
+    "expression": [
+      "难以理解",
+      "基本清楚",
+      "简洁具体"
+    ],
+    "reaction": [
+      "仅自选计时模式",
+      "不因口音或停顿惩罚",
+      "依据可测时间且独立反馈"
+    ]
+  },
+  "tiers": {
+    "S": 90,
+    "A": 80,
+    "B": 65,
+    "C": 50,
+    "D": 0
+  },
+  "status": "draft; requires calibration"
+}
