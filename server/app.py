@@ -6,10 +6,11 @@ import os, json, re
 import httpx
 from concurrent.futures import ThreadPoolExecutor
 from evaluation import normalize, mock_evaluation, update_state, RUBRIC, SKILL_DEFS
-from fastapi import FastAPI, HTTPException, UploadFile, File
+from fastapi import FastAPI, HTTPException, UploadFile, File, Header
 from fastapi.responses import Response
 import speech
 import director
+import ops
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +56,16 @@ def ai_turn(s,text):
     line=npc.get("npc");expression=npc.get("expression")
     if not isinstance(line,str) or not line.strip() or len(line)>300 or expression not in ("neutral","annoyed","surprised","smile","worried","curious"):raise ValueError("invalid npc")
     return {**result,"text":text,"npc":line,"expression":expression}
+@app.get("/ops",include_in_schema=False)
+def ops_page():
+    if len(os.getenv("OPS_TOKEN",""))<24:raise HTTPException(404,"operations disabled")
+    return Response(content=(Path(__file__).parent/"ops.html").read_text(),media_type="text/html",headers={"Cache-Control":"no-store","Content-Security-Policy":"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'","X-Content-Type-Options":"nosniff"})
+
+@app.get("/v1/ops/inventory")
+def ops_inventory(x_ops_token:str|None=Header(default=None)):
+    ops.authorize(x_ops_token)
+    return ops.inventory(SCENARIOS,NPCS,speech.enabled())
+
 @app.get("/health")
 def health():
     return {"status":"ok","mode":"ai" if os.getenv("LLM_BASE_URL") else "mock","asr":bool(os.getenv("ASR_BASE_URL")),"tts":speech.enabled(),"productionReady":False}

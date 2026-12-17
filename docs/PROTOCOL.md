@@ -21,3 +21,6 @@ turn.dimensions 六维（reaction固定null）、evidence、tactics、skills、g
 
 ## v0.6 临时剧情
 POST /v1/scenarios/draft {scene,npcId,temperament,incident,opening,goal,difficulty,useAI} → {scenario,expiresIn:1800}。POST /v1/sessions 可使用返回的 custom_ ID；POST /v1/scenarios/{id}/discard 删除草稿及关联会话。AI仅辅助标题和训练方向，不修改玩家输入事实。422非法字段、503模型不可用、404草稿过期。临时挑战不计入成长。
+
+## V0.8 本地活动及运营
+本地 activity.v1：days、dailyDone、arenaBest、arenaRuns；UTC日期，最多保留366天记录。每日关卡按日期与稳定排序轮换；擂台按难度顺序、同级轮换，无重复，耗尽题库本轮结束。自定义关卡不计活动或战报。分享仅匿名摘要文字；战报卡为客户端页面，可截图，未实现PNG导出/平台原生转发。GET /v1/ops/inventory 需 X-Ops-Token，返回内置库及配置布尔值，禁用时404，不暴露玩家或密钥。
