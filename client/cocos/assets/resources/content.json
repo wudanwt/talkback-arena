@@ -1,0 +1,836 @@
+{
+  "scenarios": [
+    {
+      "id": "office_01",
+      "scene": "office",
+      "npcId": "boss",
+      "title": "无偿加班",
+      "difficulty": 1,
+      "opening": "年轻人别总计较，加班是为了成长。",
+      "playerRole": "员工",
+      "facts": [
+        "已有一项正常交付；新增任务未明确截止"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "任务优先级与时间边界"
+        }
+      ],
+      "skillHint": "澄清优先级",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "office_02",
+      "scene": "office",
+      "npcId": "blamer",
+      "title": "临时甩锅",
+      "difficulty": 2,
+      "opening": "这个问题应该是你负责的吧？",
+      "playerRole": "员工",
+      "facts": [
+        "会议中分工曾被记录"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "确认分工和责任"
+        }
+      ],
+      "skillHint": "核对事实",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "office_03",
+      "scene": "office",
+      "npcId": "credit",
+      "title": "成果被抢",
+      "difficulty": 2,
+      "opening": "这个方案主要是我推动的。",
+      "playerRole": "员工",
+      "facts": [
+        "双方均参与方案"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "明确自己的贡献"
+        }
+      ],
+      "skillHint": "陈述证据",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "office_04",
+      "scene": "office",
+      "npcId": "director",
+      "title": "下班前加活",
+      "difficulty": 3,
+      "opening": "今天必须做完，别跟我说困难。",
+      "playerRole": "员工",
+      "facts": [
+        "任务耗时尚未评估"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "沟通资源与期限"
+        }
+      ],
+      "skillHint": "提供可行计划",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "office_05",
+      "scene": "office",
+      "npcId": "boss",
+      "title": "空头承诺",
+      "difficulty": 2,
+      "opening": "先把活干好，待遇以后再说。",
+      "playerRole": "员工",
+      "facts": [
+        "待遇讨论没有时间表"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "争取可确认的沟通节点"
+        }
+      ],
+      "skillHint": "明确节点",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "office_06",
+      "scene": "office",
+      "npcId": "blamer",
+      "title": "公开指责",
+      "difficulty": 3,
+      "opening": "大家都在等你，怎么又拖了？",
+      "playerRole": "员工",
+      "facts": [
+        "上游资料尚未齐备"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "区分真实依赖与责任"
+        }
+      ],
+      "skillHint": "陈述依赖",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "office_07",
+      "scene": "office",
+      "npcId": "director",
+      "title": "假期打扰",
+      "difficulty": 3,
+      "opening": "休息什么，手机随时保持畅通。",
+      "playerRole": "员工",
+      "facts": [
+        "未约定值班"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "协商响应边界"
+        }
+      ],
+      "skillHint": "说明边界",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "office_08",
+      "scene": "office",
+      "npcId": "credit",
+      "title": "任务不对等",
+      "difficulty": 3,
+      "opening": "你比较能干，这部分也你做吧。",
+      "playerRole": "员工",
+      "facts": [
+        "已有任务在进行"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "明确工作量与分工"
+        }
+      ],
+      "skillHint": "协商交换",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "office_09",
+      "scene": "office",
+      "npcId": "boss",
+      "title": "群体施压",
+      "difficulty": 4,
+      "opening": "其他同事都没意见，怎么就你有？",
+      "playerRole": "员工",
+      "facts": [
+        "每个人情况不同"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "不被群体比较带偏"
+        }
+      ],
+      "skillHint": "话题归位",
+      "maxTurns": 5,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "office_10",
+      "scene": "office",
+      "npcId": "director",
+      "title": "终极绩效会",
+      "difficulty": 5,
+      "opening": "既然想晋升，就得随叫随到。",
+      "playerRole": "员工",
+      "facts": [
+        "尚无具体晋升标准"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "明确评价标准并维护边界"
+        }
+      ],
+      "skillHint": "组合澄清与拒绝",
+      "maxTurns": 5,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "family_01",
+      "scene": "home",
+      "npcId": "relative",
+      "title": "催婚",
+      "difficulty": 1,
+      "opening": "你都这个年纪了，怎么还不结婚？",
+      "playerRole": "成年家庭成员",
+      "facts": [
+        "家庭聚会"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "保护个人选择"
+        }
+      ],
+      "skillHint": "礼貌拒绝",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "family_02",
+      "scene": "home",
+      "npcId": "relative",
+      "title": "收入打听",
+      "difficulty": 1,
+      "opening": "现在一个月赚多少钱？",
+      "playerRole": "成年家庭成员",
+      "facts": [
+        "不需要公开收入"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "维护隐私"
+        }
+      ],
+      "skillHint": "转移话题",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "family_03",
+      "scene": "home",
+      "npcId": "moralist",
+      "title": "亲情绑架",
+      "difficulty": 2,
+      "opening": "都是一家人，这点忙你都不帮？",
+      "playerRole": "成年家庭成员",
+      "facts": [
+        "请求超出预期"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "说明可帮助范围"
+        }
+      ],
+      "skillHint": "限定条件",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "family_04",
+      "scene": "home",
+      "npcId": "relative",
+      "title": "子女比较",
+      "difficulty": 2,
+      "opening": "别人家孩子都比你有出息。",
+      "playerRole": "成年家庭成员",
+      "facts": [
+        "无具体共同目标"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "拒绝不必要比较"
+        }
+      ],
+      "skillHint": "拒绝比较",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "family_05",
+      "scene": "home",
+      "npcId": "moralist",
+      "title": "强行安排",
+      "difficulty": 3,
+      "opening": "我已经替你决定了，你听我的。",
+      "playerRole": "成年家庭成员",
+      "facts": [
+        "决定涉及玩家个人"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "确认自主决定权"
+        }
+      ],
+      "skillHint": "明确选择权",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "family_06",
+      "scene": "home",
+      "npcId": "relative",
+      "title": "育儿指责",
+      "difficulty": 3,
+      "opening": "你这样带孩子肯定不行。",
+      "playerRole": "成年家庭成员",
+      "facts": [
+        "讨论无具体事实"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "区分建议与指责"
+        }
+      ],
+      "skillHint": "邀请具体建议",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "family_07",
+      "scene": "home",
+      "npcId": "moralist",
+      "title": "节日安排",
+      "difficulty": 3,
+      "opening": "不回来就是不重视我们。",
+      "playerRole": "成年家庭成员",
+      "facts": [
+        "时间存在冲突"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "表达关心并协商时间"
+        }
+      ],
+      "skillHint": "提出替代",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "family_08",
+      "scene": "home",
+      "npcId": "relative",
+      "title": "生活攀比",
+      "difficulty": 3,
+      "opening": "你看人家房子车子都有了。",
+      "playerRole": "成年家庭成员",
+      "facts": [
+        "个人选择不同"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "拒绝以物质比较定义人生"
+        }
+      ],
+      "skillHint": "澄清价值",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "family_09",
+      "scene": "home",
+      "npcId": "moralist",
+      "title": "翻旧账",
+      "difficulty": 4,
+      "opening": "当初我为你付出这么多，你还这样？",
+      "playerRole": "成年家庭成员",
+      "facts": [
+        "当前请求与过去付出不同"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "承认感情而不接受无限责任"
+        }
+      ],
+      "skillHint": "分离议题",
+      "maxTurns": 5,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "family_10",
+      "scene": "home",
+      "npcId": "moralist",
+      "title": "家宴大考",
+      "difficulty": 5,
+      "opening": "你不听就是不孝，大家都这么想。",
+      "playerRole": "成年家庭成员",
+      "facts": [
+        "亲友在场"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "守住自主权并避免升级"
+        }
+      ],
+      "skillHint": "承认关心与边界",
+      "maxTurns": 5,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "social_01",
+      "scene": "cafe",
+      "npcId": "borrower",
+      "title": "朋友借钱",
+      "difficulty": 1,
+      "opening": "你手头应该不缺钱，借我一点吧。",
+      "playerRole": "朋友",
+      "facts": [
+        "未承诺借款"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "自由决定是否借款"
+        }
+      ],
+      "skillHint": "直接拒绝",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "social_02",
+      "scene": "cafe",
+      "npcId": "sarcastic",
+      "title": "假意夸赞",
+      "difficulty": 2,
+      "opening": "哟，你现在可真是大忙人了。",
+      "playerRole": "朋友",
+      "facts": [
+        "朋友迟迟未说明请求"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "澄清实际诉求"
+        }
+      ],
+      "skillHint": "询问需求",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "social_03",
+      "scene": "cafe",
+      "npcId": "host",
+      "title": "酒桌劝酒",
+      "difficulty": 2,
+      "opening": "不喝就是不给我面子。",
+      "playerRole": "朋友",
+      "facts": [
+        "玩家不愿喝酒"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "拒绝饮酒并保留参与"
+        }
+      ],
+      "skillHint": "替代参与",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "social_04",
+      "scene": "cafe",
+      "npcId": "arguer",
+      "title": "话题抬杠",
+      "difficulty": 2,
+      "opening": "你不赞成我，就是不懂这个事。",
+      "playerRole": "朋友",
+      "facts": [
+        "双方观点不同"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "区分观点与能力"
+        }
+      ],
+      "skillHint": "指出逻辑",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "social_05",
+      "scene": "cafe",
+      "npcId": "borrower",
+      "title": "反复借款",
+      "difficulty": 3,
+      "opening": "上次都借了，这次怎么不行？",
+      "playerRole": "朋友",
+      "facts": [
+        "上次借款已发生"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "不被既往行为约束"
+        }
+      ],
+      "skillHint": "明确本次决定",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "social_06",
+      "scene": "cafe",
+      "npcId": "sarcastic",
+      "title": "公开嘲讽",
+      "difficulty": 3,
+      "opening": "开玩笑而已，你怎么这么认真？",
+      "playerRole": "朋友",
+      "facts": [
+        "话语让玩家不舒服"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "说明玩笑边界"
+        }
+      ],
+      "skillHint": "表达影响",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "social_07",
+      "scene": "cafe",
+      "npcId": "host",
+      "title": "群体邀请",
+      "difficulty": 3,
+      "opening": "大家都去，你不去就扫兴。",
+      "playerRole": "朋友",
+      "facts": [
+        "玩家另有安排"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "自主决定行程"
+        }
+      ],
+      "skillHint": "拒绝群体压力",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "social_08",
+      "scene": "cafe",
+      "npcId": "arguer",
+      "title": "转移话题",
+      "difficulty": 3,
+      "opening": "你先解释上次为什么错了再说。",
+      "playerRole": "朋友",
+      "facts": [
+        "上次争议与当前无关"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "保持讨论核心"
+        }
+      ],
+      "skillHint": "话题归位",
+      "maxTurns": 3,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "social_09",
+      "scene": "cafe",
+      "npcId": "sarcastic",
+      "title": "比较炫耀",
+      "difficulty": 4,
+      "opening": "你还用这个？我早就换更好的了。",
+      "playerRole": "朋友",
+      "facts": [
+        "双方选择不同"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "不进入无谓攀比"
+        }
+      ],
+      "skillHint": "幽默或边界",
+      "maxTurns": 5,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    },
+    {
+      "id": "social_10",
+      "scene": "cafe",
+      "npcId": "host",
+      "title": "终极饭局",
+      "difficulty": 5,
+      "opening": "朋友一场，不喝不帮忙就太不够意思。",
+      "playerRole": "朋友",
+      "facts": [
+        "两项请求均未同意"
+      ],
+      "goals": [
+        {
+          "id": "g1",
+          "description": "分别处理饮酒与请求"
+        }
+      ],
+      "skillHint": "拆解议题并拒绝",
+      "maxTurns": 5,
+      "risk": "避免人身攻击；允许主动结束",
+      "ending": "g1 达成或玩家主动结束或达到 maxTurns"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "boss",
+      "name": "画饼大师",
+      "region": "职场",
+      "goal": "以成长和团队为由争取额外投入",
+      "concession": "愿意明确优先级与补偿安排",
+      "tactic": "画饼",
+      "outfit": "suit",
+      "color": "#A8BDB0",
+      "variant": 0,
+      "expressionSet": [
+        "neutral",
+        "annoyed",
+        "surprised",
+        "smile"
+      ]
+    },
+    {
+      "id": "blamer",
+      "name": "甩锅侠",
+      "region": "职场",
+      "goal": "把责任转给别人",
+      "concession": "看到事实和分工证据时退让",
+      "tactic": "甩锅",
+      "outfit": "vest",
+      "color": "#C6A87F",
+      "variant": 1,
+      "expressionSet": [
+        "neutral",
+        "annoyed",
+        "surprised",
+        "smile"
+      ]
+    },
+    {
+      "id": "sarcastic",
+      "name": "阴阳怪气王",
+      "region": "社交",
+      "goal": "用暗示争取地位",
+      "concession": "对方点明实际诉求后可澄清",
+      "tactic": "阴阳怪气",
+      "outfit": "casual",
+      "color": "#B6A5BE",
+      "variant": 2,
+      "expressionSet": [
+        "neutral",
+        "annoyed",
+        "surprised",
+        "smile"
+      ]
+    },
+    {
+      "id": "moralist",
+      "name": "道德绑架师",
+      "region": "家庭",
+      "goal": "用人情换取服从",
+      "concession": "明确边界且保留关心时接受",
+      "tactic": "道德绑架",
+      "outfit": "cardigan",
+      "color": "#D6B993",
+      "variant": 3,
+      "expressionSet": [
+        "neutral",
+        "annoyed",
+        "surprised",
+        "smile"
+      ]
+    },
+    {
+      "id": "arguer",
+      "name": "抬杠宗师",
+      "region": "社交",
+      "goal": "维护自己的论点",
+      "concession": "明确共同事实或结束话题",
+      "tactic": "偷换概念",
+      "outfit": "casual",
+      "color": "#ABB6CE",
+      "variant": 4,
+      "expressionSet": [
+        "neutral",
+        "annoyed",
+        "surprised",
+        "smile"
+      ]
+    },
+    {
+      "id": "director",
+      "name": "强压型主管",
+      "region": "职场",
+      "goal": "确保交付并维持权威",
+      "concession": "明确风险与方案后接受协商",
+      "tactic": "权威施压",
+      "outfit": "suit",
+      "color": "#8F929A",
+      "variant": 5,
+      "expressionSet": [
+        "neutral",
+        "annoyed",
+        "surprised",
+        "smile"
+      ]
+    },
+    {
+      "id": "credit",
+      "name": "抢功同事",
+      "region": "职场",
+      "goal": "获得认可",
+      "concession": "看到协作记录后承认贡献",
+      "tactic": "抢功",
+      "outfit": "vest",
+      "color": "#B0C3C0",
+      "variant": 6,
+      "expressionSet": [
+        "neutral",
+        "annoyed",
+        "surprised",
+        "smile"
+      ]
+    },
+    {
+      "id": "relative",
+      "name": "热心亲戚",
+      "region": "家庭",
+      "goal": "了解隐私并推动人生选择",
+      "concession": "收到礼貌拒绝后转移话题",
+      "tactic": "比较施压",
+      "outfit": "cardigan",
+      "color": "#CFAD9B",
+      "variant": 7,
+      "expressionSet": [
+        "neutral",
+        "annoyed",
+        "surprised",
+        "smile"
+      ]
+    },
+    {
+      "id": "borrower",
+      "name": "人情借款人",
+      "region": "社交",
+      "goal": "获得帮助或借款",
+      "concession": "收到明确拒绝或其他帮助时结束",
+      "tactic": "情感施压",
+      "outfit": "casual",
+      "color": "#9FB8C8",
+      "variant": 8,
+      "expressionSet": [
+        "neutral",
+        "annoyed",
+        "surprised",
+        "smile"
+      ]
+    },
+    {
+      "id": "host",
+      "name": "酒桌劝说者",
+      "region": "社交",
+      "goal": "让聚会气氛一致",
+      "concession": "接受无酒精饮品或替代参与",
+      "tactic": "群体施压",
+      "outfit": "casual",
+      "color": "#CBA36D",
+      "variant": 9,
+      "expressionSet": [
+        "neutral",
+        "annoyed",
+        "surprised",
+        "smile"
+      ]
+    }
+  ]
+}

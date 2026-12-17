@@ -14,4 +14,9 @@
 Cocos Creator 3.x + TypeScript，微信小游戏优先，同时面向 Web、iOS、Android；具体编辑器版本在建立工程时锁定。拒绝绑定单一平台或单一 AI 服务。后端 FastAPI，支持可替换 ASR、LLM、TTS 和二狗 Agent Harness 适配。小程序产品入口与微信小游戏是不同发布形态，普通小程序壳不等同于小游戏引擎运行环境。
 
 ## 状态
-v0.1 设计资料、内容数据、原创 SVG 矢量原画初稿；尚未建立可运行 Cocos 工程，未实测平台录音、构建、模型调用、动画及正式美术品质。数据与评分为设计初值，不是实证指标。
+v0.2 工程开发原型：已加入 Cocos Creator 3.8.8 目标版本的工程初稿、程序化 UI、规则演示、FastAPI API 与可配置 ASR/LLM 适配、资产导出脚本及 CI。尚未使用编辑器/真机编译运行或接入真实模型。数据与评分为设计初值，不是实证指标。
+
+## 开发入口
+- [Cocos 工程启动](client/cocos/README.md)
+- [本地服务启动](server/README.md)
+- [CI](.github/workflows/ci.yml)
