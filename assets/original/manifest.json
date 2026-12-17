@@ -1,0 +1,85 @@
+{
+  "version": "0.2",
+  "assets": [
+    {
+      "id": "art-direction",
+      "path": "concept/art-direction.png",
+      "width": 1448,
+      "height": 1086,
+      "size": 3259089,
+      "sha256": "62b52a2980eb808f69ccd8b817177abccdf49672fe41836663792b5604474122",
+      "alpha": false,
+      "status": "concept-source"
+    },
+    {
+      "id": "player",
+      "path": "characters/player_a/concept-sheet.png",
+      "width": 1086,
+      "height": 1448,
+      "size": 2248241,
+      "sha256": "9d51ea502cd271137f97f4ffdfbc077c65327c999ca7460f0294595fc4b7fcbe",
+      "alpha": true,
+      "status": "concept-source"
+    },
+    {
+      "id": "boss",
+      "path": "characters/boss/concept-sheet.png",
+      "width": 1086,
+      "height": 1448,
+      "size": 1933780,
+      "sha256": "f4988000d07ac510d070af37a81ab92bd4216651326d70655b3cae7ada55abe2",
+      "alpha": true,
+      "status": "concept-source"
+    },
+    {
+      "id": "blamer",
+      "path": "characters/blamer/concept-sheet.png",
+      "width": 1086,
+      "height": 1448,
+      "size": 1898823,
+      "sha256": "d3276b821f308b43baad41d2ecaa9901096a2bd7bbde42babd566d8787997b45",
+      "alpha": true,
+      "status": "concept-source"
+    },
+    {
+      "id": "relative",
+      "path": "characters/relative/concept-sheet.png",
+      "width": 1086,
+      "height": 1448,
+      "size": 2562086,
+      "sha256": "8a005a4b409eb25a05687d82b188728637138170f3f521b67d24fbd634afaf48",
+      "alpha": true,
+      "status": "concept-source"
+    },
+    {
+      "id": "host",
+      "path": "characters/host/concept-sheet.png",
+      "width": 1086,
+      "height": 1448,
+      "size": 2077882,
+      "sha256": "b42ab9734475b88e8d3021b653c2f028cb8f944d83682bbc85c5ba8e050d32f9",
+      "alpha": true,
+      "status": "concept-source"
+    },
+    {
+      "id": "office",
+      "path": "scenes/office.png",
+      "width": 1672,
+      "height": 941,
+      "size": 2689103,
+      "sha256": "59f45fcaba707f307d0466ee2a4b7bd8887d2774d8fe1079b9a2bd20d19e20b9",
+      "alpha": false,
+      "status": "concept-source"
+    },
+    {
+      "id": "splash",
+      "path": "ui/splash-concept.png",
+      "width": 941,
+      "height": 1672,
+      "size": 3419539,
+      "sha256": "f8ae32fe911d82c33b0c0cb00dd7ebb9c16e18af5c9c3109ab81f3b90f9b3354",
+      "alpha": false,
+      "status": "concept-source"
+    }
+  ]
+}
