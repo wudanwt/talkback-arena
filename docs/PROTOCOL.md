@@ -24,3 +24,21 @@ POST /v1/scenarios/draft {scene,npcId,temperament,incident,opening,goal,difficul
 
 ## V0.8 本地活动及运营
 本地 activity.v1：days、dailyDone、arenaBest、arenaRuns；UTC日期，最多保留366天记录。每日关卡按日期与稳定排序轮换；擂台按难度顺序、同级轮换，无重复，耗尽题库本轮结束。自定义关卡不计活动或战报。分享仅匿名摘要文字；战报卡为客户端页面，可截图，未实现PNG导出/平台原生转发。GET /v1/ops/inventory 需 X-Ops-Token，返回内置库及配置布尔值，禁用时404，不暴露玩家或密钥。
+
+## V0.8 当前联调端点（覆盖上方早期设计中的不一致）
+以 server/app.py / 实际 OpenAPI 为准；早期 WebSocket、profile API、audioId、统一错误 envelope、签名URL等均未实现。
+| 方法及路径 | 当前输入/输出 |
+|---|---|
+| GET /health | status、mode、asr、tts、productionReady |
+| POST /v1/sessions | scenarioId、profile(可选对象) → sessionId、revision、npc、tts、mode |
+| POST /v1/sessions/{sid}/turns | turnId、idempotencyKey、revision、text → turn、revision、state、finished、mode |
+| GET /v1/sessions/{sid}/review | turns、score、finished、outcome、goals |
+| DELETE /v1/sessions/{sid} | deleted |
+| POST /v1/audio | multipart file → transcript、needsConfirmation |
+| GET /v1/sessions/{sid}/speech/{revision}.mp3 | MP3或错误；no-store |
+| POST /v1/scenarios/draft | 见V0.6 |
+| POST /v1/scenarios/{scenario_id}/discard | discarded |
+| GET /ops | 可选本地只读运营台HTML |
+| GET /v1/ops/inventory | X-Ops-Token；内置关卡/NPC与配置状态 |
+
+当前 FastAPI 错误通常为 detail 字段；无生产身份认证，不能公网直接使用。真实语音/模型未验证。烟测见 LOCAL_AGENT_HANDOFF.md。

@@ -11,7 +11,7 @@ uvicorn app:app --host 127.0.0.1 --port 8000
 模型 API 可能收费；未进行实际调用。服务未实现身份认证、持久化、限流、生产隐私策略，禁止直接暴露公网。微信真机需要经过安全加固的 HTTPS 测试网关。
 ```sh
 cd ..
-python -m pytest -q tests server/test_app.py
+python -m pytest -q tests server
 ```
 
 ## V0.5 NPC 语音
@@ -22,3 +22,6 @@ python -m pytest -q tests server/test_app.py
 
 ## V0.8 只读运营台
 设置随机 OPS_TOKEN（至少24字符）后，在本机打开 http://127.0.0.1:8000/ops，输入令牌，查看30关、10 NPC 和模型配置状态。令牌不保存于浏览器，不显示密钥，不提供修改或用户记录读取。仅开发环境使用；配置状态不等于连通验证。
+
+## 接手说明
+实际端点以 app.py、运行中的 /docs、/openapi.json 为准。完整 curl 烟测、模型环境变量和安全边界见 [本地接手手册](../docs/LOCAL_AGENT_HANDOFF.md)。V0.8 基线CI成功；无真实模型调用记录。现为内存会话，进程重启丢失，尚无 SQLite/用户鉴权/服务端成长/限流。临时草稿过期不清理已创建会话。

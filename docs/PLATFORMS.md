@@ -1,6 +1,6 @@
 # 多平台与小程序适配 ADR-002
 ## 发布优先级
-P0 微信小游戏 + 浏览器H5；P1 iOS/Android 原生；P2 其他小游戏平台及普通小程序轻量入口。不是 Godot。Cocos Creator 3.x 具体版本/SDK、各平台官方审核要求、账号资质需在实际开发时锁定和验证。
+P0 微信小游戏 + 浏览器H5；P1 iOS/Android 原生；P2 其他小游戏平台及普通小程序轻量入口。不是 Godot。工程声明 Cocos Creator 3.8.8 目标版本；编辑器/SDK、审核与账号资质需现场验证。
 ## 适配契约
 PlatformAdapter: capabilities(), requestMic(), startRecording(), stopRecording(), cancelRecording(), playAudio(), stopAudio(), getSafeArea(), storageGet/Set(), login(), share(), onLifecycle(), uploadAudio()。禁止业务层直接调用 wx、window、原生桥接。统一错误：DENIED/UNSUPPORTED/INTERRUPTED/TIMEOUT/NETWORK/QUOTA。
 ## 微信小游戏
@@ -15,3 +15,6 @@ PlatformAdapter: capabilities(), requestMic(), startRecording(), stopRecording()
 平台不支持流式录音时，整段上传也可完成回合；音频容器和编码由 capabilities 协商，服务端解码归一为 ASR 所需格式。录音取消不上传；未授权不录音；文本模式无惩罚。跨平台账号绑定需显式授权。
 ## 验收矩阵
 每平台：首次授权/拒绝、重复授权、取消、录音中断、后台恢复、断网重试、播放结束、上传失败、中文输入法、安全区、低端机帧率、资源分包及实际审核。未实测不得标记支持。
+
+## V0.8 实际适配
+Platform.ts 已有 record/stop/cancel、play/stopPlayback、post/upload、copyReport 及文字退路。前述完整适配契约为目标，capabilities、安全区、登录、原生分享、原生音频尚未实现。Boot 使用 Cocos 本地存储与生命周期。CI仅核心类型检查，无设备运行证据；执行步骤见 LOCAL_AGENT_HANDOFF.md。
