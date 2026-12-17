@@ -9,6 +9,6 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install -r server/requirements.txt -r tools/requirements.txt
-      - run: python -m pytest -q tests server/test_app.py
+      - run: python -m pytest -q tests server
       - run: python tools/sync_assets.py
       - run: git diff --exit-code -- client/cocos/assets/resources/content.json

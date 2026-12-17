@@ -12,3 +12,6 @@ State: {turn,revision,phase,stance,relationship,pressure,goalFlags,finished,outc
 错误：401 未登录、403 无权、409 revision冲突、413 音频超限、422 格式/参数、429 限流、503 暂时不可用。统一 {code,message,retryable,traceId}。
 ## 约束
 模型输出经 schema、枚举和长度验证，超时或畸形输出有限重试。客户端不可直接提交 XP/分数；重复 idempotencyKey 返回原结果；冲突先读取新状态。授权短期 audio URL，不记录明文密钥；每个会话只允许本人访问。实际 OpenAPI/JSON Schema 在实现时生成并契约测试。
+
+## v0.4 原型实际接口补充
+turn.dimensions 六维（reaction固定null）、evidence、tactics、skills、goalEvidence、risk、uncertainty、alternatives、findFaultIndex、source、rubricVersion。score由后端归一权重计算，不采信LLM总分。state返回stance、relationship、goals、finished、outcome。证据引文必须是当前相应台词的子串；这只验证引用存在，不代表语义正确。AI低置信不更新目标/状态，模拟不更新目标。客户端本地成长非服务端权威、不可用于排名。
