@@ -1,0 +1,87 @@
+[
+  {
+    "id": "cast",
+    "path": "characters/cast-sheet.png",
+    "width": 1536,
+    "height": 1024,
+    "size": 2395966,
+    "sha256": "c45463a35f3ba5987e7e5c3bd5efe4e29845d6c94af67fd680e2fd7f24e3b9ec",
+    "alpha": true,
+    "parts": [
+      {
+        "sha": "4db2b81308bba15280fe5d6969f53ff898555280",
+        "path": "assets/.v07-transfer/cast/0.part"
+      },
+      {
+        "sha": "827641950f50e59d08f8541cc5c05325c1049acc",
+        "path": "assets/.v07-transfer/cast/1.part"
+      },
+      {
+        "sha": "43bcc3981dae4baa078ce36c70e88ceae3921278",
+        "path": "assets/.v07-transfer/cast/2.part"
+      },
+      {
+        "sha": "569b89961f5b6142ee97c10edd7b47b54968940c",
+        "path": "assets/.v07-transfer/cast/3.part"
+      }
+    ]
+  },
+  {
+    "id": "ui-reference",
+    "path": "concept/ui-reference.png",
+    "width": 1536,
+    "height": 1024,
+    "size": 2901167,
+    "sha256": "7719054b36e21922541d6d1ee3809fe96ea36d63c38f034123e7ada9ccc1caf8",
+    "alpha": false,
+    "parts": [
+      {
+        "sha": "1c52e8d433119c7dfd2a0011d79ff96c70d0284b",
+        "path": "assets/.v07-transfer/ui-reference/0.part"
+      },
+      {
+        "sha": "25d1931407fa0c29356517c40c89cc309cf85cb3",
+        "path": "assets/.v07-transfer/ui-reference/1.part"
+      },
+      {
+        "sha": "104bc53ac0968d55b6483d62a122874117c2ae34",
+        "path": "assets/.v07-transfer/ui-reference/2.part"
+      },
+      {
+        "sha": "d6af68007653f131950c4bc3f0a31e4640fb8c1f",
+        "path": "assets/.v07-transfer/ui-reference/3.part"
+      }
+    ]
+  },
+  {
+    "id": "visual-reference",
+    "path": "concept/visual-reference.png",
+    "width": 1536,
+    "height": 1024,
+    "size": 3024881,
+    "sha256": "3f13852d28aa17619276b7c9a374b1b5cd6f9f75d3bd7cf98b4e699c6ab4a2d2",
+    "alpha": false,
+    "parts": [
+      {
+        "sha": "04416c42f1552d9d8c74b59a4c294e04671b8380",
+        "path": "assets/.v07-transfer/visual-reference/0.part"
+      },
+      {
+        "sha": "637dd047daf6b3a9113de9dcab346640ded7ff9b",
+        "path": "assets/.v07-transfer/visual-reference/1.part"
+      },
+      {
+        "sha": "2a496befaebb4ac5b2ba2bf40545a71a503a1b66",
+        "path": "assets/.v07-transfer/visual-reference/2.part"
+      },
+      {
+        "sha": "26d5ab291681651ac8d703845fed86cd1e465689",
+        "path": "assets/.v07-transfer/visual-reference/3.part"
+      },
+      {
+        "sha": "1969720f7107f5f393a29078b8efd2b64c596f35",
+        "path": "assets/.v07-transfer/visual-reference/4.part"
+      }
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+name: Assemble V0.7 art
+on:
+  push:
+    branches: [main]
+    paths: ['assets/.v07-transfer/manifest.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: assemble-v07
+  cancel-in-progress: false
+jobs:
+  assemble:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: |
+          python - <<'PY'
+          import json, hashlib, pathlib, struct, shutil
+          stage=pathlib.Path('assets/.v07-transfer')
+          dest=pathlib.Path('assets/v07')
+          manifest=json.loads((stage/'manifest.json').read_text())
+          for a in manifest:
+              data=b''.join(pathlib.Path(p['path']).read_bytes() for p in a['parts'])
+              assert len(data)==a['size'] and hashlib.sha256(data).hexdigest()==a['sha256'], a['id']
+              assert data[:8]==b'\x89PNG\r\n\x1a\n'
+              assert struct.unpack('>II',data[16:24])==(a['width'],a['height'])
+              p=dest/a['path']; p.parent.mkdir(parents=True,exist_ok=True); p.write_bytes(data)
+          (dest/'source-manifest.json').write_text(json.dumps({'version':'0.7','assets':[{k:v for k,v in a.items() if k!='parts'} for a in manifest]},indent=2)+'\n')
+          shutil.rmtree(stage)
+          PY
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A assets
+          git commit -m "Add verified V0.7 art source PNGs"
+          git push origin HEAD:main
