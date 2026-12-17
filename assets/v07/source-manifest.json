@@ -1,0 +1,32 @@
+{
+  "version": "0.7",
+  "assets": [
+    {
+      "id": "cast",
+      "path": "characters/cast-sheet.png",
+      "width": 1536,
+      "height": 1024,
+      "size": 2395966,
+      "sha256": "c45463a35f3ba5987e7e5c3bd5efe4e29845d6c94af67fd680e2fd7f24e3b9ec",
+      "alpha": true
+    },
+    {
+      "id": "ui-reference",
+      "path": "concept/ui-reference.png",
+      "width": 1536,
+      "height": 1024,
+      "size": 2901167,
+      "sha256": "7719054b36e21922541d6d1ee3809fe96ea36d63c38f034123e7ada9ccc1caf8",
+      "alpha": false
+    },
+    {
+      "id": "visual-reference",
+      "path": "concept/visual-reference.png",
+      "width": 1536,
+      "height": 1024,
+      "size": 3024881,
+      "sha256": "3f13852d28aa17619276b7c9a374b1b5cd6f9f75d3bd7cf98b4e699c6ab4a2d2",
+      "alpha": false
+    }
+  ]
+}
