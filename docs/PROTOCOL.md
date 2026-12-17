@@ -18,3 +18,6 @@ turn.dimensions 六维（reaction固定null）、evidence、tactics、skills、g
 
 ## v0.5 语音协议
 /health 与 session create 返回 tts 布尔值。GET /v1/sessions/{sid}/speech/{revision}.mp3 返回 MP3；revision=0为开场，后续为指定回合的NPC台词。结束回合不合成下一句。404无会话/台词，503未配置或失败。Cache-Control:no-store。只读服务器已有文本；客户端可关闭、停止或重听。暂不传音素/时间戳，音频开始/结束只驱动说话提示动画，不宣称精确口型。
+
+## v0.6 临时剧情
+POST /v1/scenarios/draft {scene,npcId,temperament,incident,opening,goal,difficulty,useAI} → {scenario,expiresIn:1800}。POST /v1/sessions 可使用返回的 custom_ ID；POST /v1/scenarios/{id}/discard 删除草稿及关联会话。AI仅辅助标题和训练方向，不修改玩家输入事实。422非法字段、503模型不可用、404草稿过期。临时挑战不计入成长。

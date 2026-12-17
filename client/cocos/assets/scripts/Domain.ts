@@ -1,4 +1,4 @@
-export type Scenario = {id:string; scene:string; npcId:string; title:string; difficulty:number; opening:string; playerRole:string; facts:string[]; goals:{id:string;description:string}[]; skillHint:string; maxTurns:number};
+export type Scenario = {id:string; scene:string; npcId:string; title:string; difficulty:number; opening:string; playerRole:string; facts:string[]; goals:{id:string;description:string}[]; skillHint:string; maxTurns:number;custom?:boolean;temperament?:'calm'|'pushy'|'indirect';source?:'manual'|'ai-assisted'};
 export type NPC = {id:string;name:string;color:string;tactic:string};
 export type Profile={name:string;avatar:string;identity:string};
 export type Dimension='logic'|'counter'|'tact'|'boundary'|'expression'|'reaction';
@@ -29,7 +29,7 @@ export type Progress={xp:number;completed:string[];skillScenes:Record<string,str
 export function emptyProgress():Progress{return {xp:0,completed:[],skillScenes:{},dailyDate:'',dailyCount:0};}
 export function levelOf(xp:number){let level=1;let rest=Math.max(0,xp);while(rest>=100+50*(level-1)){rest-=100+50*(level-1);level++;}return {level,rest,next:100+50*(level-1)};}
 export function award(p:Progress,g:Game,day:string):{progress:Progress;gain:number}{
- if(g.phase!=='finished'||!g.history.length||g.outcome==='主动结束')return {progress:p,gain:0};
+ if(g.scenario.custom||g.phase!=='finished'||!g.history.length||g.outcome==='主动结束')return {progress:p,gain:0};
  const dailyCount=p.dailyDate===day?p.dailyCount:0;
  const next:Progress={xp:p.xp,completed:[...p.completed],skillScenes:{...p.skillScenes},dailyDate:day,dailyCount};
  // A previously simulated stage can later provide genuine AI skill evidence.
@@ -46,3 +46,7 @@ export function award(p:Progress,g:Game,day:string):{progress:Progress;gain:numb
  const gain=20+(g.outcome==='目标达成'?40:0);next.xp+=gain;
  return {progress:next,gain};
 }
+
+export const TRAINING=[{name:'坚定拒绝',ids:['family_01','family_05','social_01','social_03','social_07']},{name:'职场边界',ids:['office_01','office_04','office_07','office_09','office_10']},{name:'逻辑反问',ids:['office_02','office_06','social_04','social_08']},{name:'关系与分寸',ids:['family_03','family_07','family_09','social_02','social_06']},{name:'证据与谈判',ids:['office_03','office_05','office_08','social_05']},{name:'高压组合挑战',ids:['office_10','family_10','social_10']}];
+export type DraftInput={scene:string;npcId:string;temperament:'calm'|'pushy'|'indirect';incident:string;opening:string;goal:string;difficulty:number;useAI:boolean};
+export function manualScenario(v:DraftInput):Scenario{const fields=[v.incident,v.opening,v.goal].map(s=>s.trim());if(!fields.every(Boolean)||fields[0].length>500||fields[1].length>220||fields[2].length>100)throw Error('请填写匿名背景、开场台词和目标');if(fields.some(s=>/[\w.+-]+@[\w.-]+\.[a-zA-Z]{2,}|1[3-9]\d{9}|\d{17}[\dXx]/.test(s)))throw Error('请删除联系方式或证件号码');return {id:'custom_local',scene:v.scene,npcId:v.npcId,temperament:v.temperament,title:'我的专属演练',difficulty:v.difficulty,opening:fields[1],facts:[fields[0]],goals:[{id:'g1',description:fields[2]}],playerRole:'自定义情景角色',skillHint:'明确合理诉求，允许拒绝或结束',maxTurns:v.difficulty>=4?5:3,custom:true,source:'manual'};}
