@@ -15,3 +15,6 @@ State: {turn,revision,phase,stance,relationship,pressure,goalFlags,finished,outc
 
 ## v0.4 原型实际接口补充
 turn.dimensions 六维（reaction固定null）、evidence、tactics、skills、goalEvidence、risk、uncertainty、alternatives、findFaultIndex、source、rubricVersion。score由后端归一权重计算，不采信LLM总分。state返回stance、relationship、goals、finished、outcome。证据引文必须是当前相应台词的子串；这只验证引用存在，不代表语义正确。AI低置信不更新目标/状态，模拟不更新目标。客户端本地成长非服务端权威、不可用于排名。
+
+## v0.5 语音协议
+/health 与 session create 返回 tts 布尔值。GET /v1/sessions/{sid}/speech/{revision}.mp3 返回 MP3；revision=0为开场，后续为指定回合的NPC台词。结束回合不合成下一句。404无会话/台词，503未配置或失败。Cache-Control:no-store。只读服务器已有文本；客户端可关闭、停止或重听。暂不传音素/时间戳，音频开始/结束只驱动说话提示动画，不宣称精确口型。

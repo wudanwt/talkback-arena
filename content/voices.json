@@ -1,0 +1,46 @@
+{
+  "version": "0.1",
+  "profiles": {
+    "boss": {
+      "style": "从容、略带说服意味",
+      "speed": 0.95
+    },
+    "blamer": {
+      "style": "紧张、防御",
+      "speed": 1.08
+    },
+    "sarcastic": {
+      "style": "轻巧、带反问",
+      "speed": 0.98
+    },
+    "moralist": {
+      "style": "关切、施压",
+      "speed": 0.92
+    },
+    "arguer": {
+      "style": "快速、较真",
+      "speed": 1.12
+    },
+    "director": {
+      "style": "坚定、简洁",
+      "speed": 0.9
+    },
+    "credit": {
+      "style": "自信",
+      "speed": 1.02
+    },
+    "relative": {
+      "style": "热情",
+      "speed": 1.04
+    },
+    "borrower": {
+      "style": "委婉",
+      "speed": 0.96
+    },
+    "host": {
+      "style": "爽朗",
+      "speed": 1.06
+    }
+  },
+  "note": "风格描述供运营参考；兼容语音接口仅传voice及speed；音色由部署者配置，未默认假设供应商音色名。"
+}

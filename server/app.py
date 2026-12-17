@@ -7,6 +7,8 @@ import httpx
 from concurrent.futures import ThreadPoolExecutor
 from evaluation import normalize, mock_evaluation, update_state, RUBRIC, SKILL_DEFS
 from fastapi import FastAPI, HTTPException, UploadFile, File
+from fastapi.responses import Response
+import speech
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,14 +53,14 @@ def ai_turn(s,text):
     return {**result,"text":text,"npc":line,"expression":expression}
 @app.get("/health")
 def health():
-    return {"status":"ok","mode":"ai" if os.getenv("LLM_BASE_URL") else "mock","asr":bool(os.getenv("ASR_BASE_URL")),"productionReady":False}
+    return {"status":"ok","mode":"ai" if os.getenv("LLM_BASE_URL") else "mock","asr":bool(os.getenv("ASR_BASE_URL")),"tts":speech.enabled(),"productionReady":False}
 @app.post("/v1/sessions")
 def start(req:Start):
     if req.scenarioId not in SCENARIOS: raise HTTPException(404,"unknown scenario")
     sid=uuid4().hex;sc=SCENARIOS[req.scenarioId]
     profile={k:str(req.profile.get(k,""))[:100] for k in ("identity",)}
     with lock:sessions[sid]={"scenario":sc,"profile":profile,"history":[],"revision":0,"cache":{},"finished":False,"inflight":False,"stance":50,"relationship":70,"goals":{},"outcome":None}
-    return {"sessionId":sid,"revision":0,"npc":sc["opening"],"mode":"ai" if os.getenv("LLM_BASE_URL") else "mock"}
+    return {"sessionId":sid,"revision":0,"npc":sc["opening"],"tts":speech.enabled(),"mode":"ai" if os.getenv("LLM_BASE_URL") else "mock"}
 @app.post("/v1/sessions/{sid}/turns")
 def turn(sid:str,req:Reply):
     text=req.text.strip()
@@ -94,7 +96,24 @@ def review(sid:str):
 @app.delete("/v1/sessions/{sid}")
 def delete(sid:str):
     with lock:sessions.pop(sid,None)
+    speech.purge(sid)
     return {"deleted":True}
+@app.get("/v1/sessions/{sid}/speech/{revision}.mp3")
+def npc_speech(sid:str,revision:int):
+    with lock:
+        s=sessions.get(sid)
+        if not s:raise HTTPException(404,"unknown session")
+        if revision<0 or revision>s["revision"]:raise HTTPException(404,"unknown utterance")
+        if revision==s["revision"] and s["finished"]:raise HTTPException(404,"session finished")
+        text=s["scenario"]["opening"] if revision==0 else s["history"][revision-1]["npc"]
+        actor=s["scenario"]["npcId"]
+    try:data=speech.synthesize(sid,actor,text)
+    except speech.SpeechUnavailable:raise HTTPException(503,"speech unavailable")
+    with lock:
+        if sessions.get(sid) is not s:
+            speech.purge(sid);raise HTTPException(404,"session removed")
+    return Response(content=data,media_type="audio/mpeg",headers={"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"})
+
 @app.post("/v1/audio")
 async def audio(file:UploadFile=File(...)):
     base=os.getenv("ASR_BASE_URL","").rstrip("/")

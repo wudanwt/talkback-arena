@@ -13,3 +13,6 @@ uvicorn app:app --host 127.0.0.1 --port 8000
 cd ..
 python -m pytest -q tests server/test_app.py
 ```
+
+## V0.5 NPC 语音
+设置 TTS_BASE_URL、TTS_MODEL、TTS_VOICE 与可选 TTS_API_KEY、TTS_VOICE_MAP（JSON）连接兼容 /audio/speech 的服务。使用 MP3 返回值；音色名称需由部署者按供应商支持配置，不内置密钥，不默认发起收费调用。GET /v1/sessions/{sid}/speech/{revision}.mp3 只朗读服务器已有NPC台词，不能提交任意文本。会话内短期缓存（10分钟、总24MiB、单条3MiB），删除会话清除缓存。未配置或失败不阻断字幕及对话。服务仍无生产认证或请求限流，禁止公开暴露。
