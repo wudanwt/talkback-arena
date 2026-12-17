@@ -13,7 +13,7 @@ export function demoTurn(g:Game,text:string):Turn {
  const clear=/明确|请问|可以|希望|需要|不方便|不愿|不同意|不接受|不喝|不能|优先|分工|边界|事实|拒绝|不借|不行|不想/.test(text);
  const abusive=/滚开|废物|傻逼|去死/.test(text);
  const score=abusive?25:clear?78:55;
- return {text,score,source:'mock',uncertainty:true,dimensions:{logic:score,counter:score,tact:score,boundary:score,expression:score,reaction:null},findFaultIndex:score,feedback:abusive?'演示规则：避免人身攻击。':clear?'演示规则：出现明确诉求的关键词，可以进一步给出具体条件。':'演示规则：尝试说明具体诉求或边界。并非真实AI评价。',npc:clear?'那你具体希望怎么安排？':'所以你打算怎么办？',expression:clear?'surprised':'annoyed'};
+ return {text,score,source:'mock',uncertainty:true,dimensions:{logic:score,counter:score,tact:score,boundary:score,expression:score,reaction:null},findFaultIndex:score,feedback:abusive?'演示规则：避免人身攻击。':clear?'演示规则：出现明确诉求的关键词，可以进一步给出具体条件。':'演示规则：尝试说明具体诉求或边界。并非真实AI评价。',npc:g.scenario.custom&&g.scenario.temperament?{calm:'我听到了，你能具体说说你的考虑吗？',pushy:'那你能不能明确告诉我，你准备怎么处理？',indirect:'你的意思是，这件事还有别的安排吗？'}[g.scenario.temperament]:clear?'那你具体希望怎么安排？':'所以你打算怎么办？',expression:clear?'surprised':'annoyed'};
 }
 export function resolve(g:Game,t:Turn,finished?:boolean,remote?:RemoteState):Game {
  if(g.phase!=='busy')throw Error('INVALID_PHASE');

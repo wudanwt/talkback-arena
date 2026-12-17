@@ -27,9 +27,12 @@ class Reply(BaseModel):
     idempotencyKey: str = Field(min_length=1,max_length=128)
     revision: int = Field(ge=0)
     text: str = Field(min_length=1,max_length=1000)
-def mock_turn(text):
+def mock_turn(text,scenario=None):
     j=mock_evaluation(text)
-    return {**j,"text":text,"npc":"那你具体希望怎么安排？" if j["score"]==78 else "所以你打算怎么办？","expression":"surprised" if j["score"]==78 else "annoyed"}
+    line="那你具体希望怎么安排？" if j["score"]==78 else "所以你打算怎么办？"
+    if scenario and scenario.get("custom"):
+        line={"calm":"我听到了，你能具体说说你的考虑吗？","pushy":"那你能不能明确告诉我，你准备怎么处理？","indirect":"你的意思是，这件事还有别的安排吗？"}[scenario["temperament"]]
+    return {**j,"text":text,"npc":line,"expression":"surprised" if j["score"]==78 else "annoyed"}
 def model_json(system,payload):
     base=os.getenv("LLM_BASE_URL","").rstrip("/")
     if not base: raise RuntimeError("LLM not configured")
@@ -101,7 +104,7 @@ def turn(sid:str,req:Reply):
         if s["finished"] or s["inflight"] or s["revision"]!=req.revision or req.turnId!=f"turn-{req.revision+1}":raise HTTPException(409,"invalid revision or turn")
         s["inflight"]=True
     try:
-        t=ai_turn(s,text) if os.getenv("LLM_BASE_URL") else mock_turn(text)
+        t=ai_turn(s,text) if os.getenv("LLM_BASE_URL") else mock_turn(text,s['scenario'])
         with lock:
             if sessions.get(sid) is not s:raise HTTPException(404,"session removed")
             s["history"].append(t);s["revision"]+=1;state=update_state(s,t)

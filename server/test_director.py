@@ -19,7 +19,7 @@ def test_manual_roundtrip(c):
     s=c.post("/v1/sessions",json={"scenarioId":sc["id"]}).json()
     assert s["npc"]==sc["opening"]
     r=c.post(f'/v1/sessions/{s["sessionId"]}/turns',json={"turnId":"turn-1","idempotencyKey":"1","revision":0,"text":"请明确优先级"})
-    assert r.status_code==200
+    assert r.status_code==200 and '具体说说' in r.json()['turn']['npc']
     assert c.post(f'/v1/scenarios/{sc["id"]}/discard').status_code==200
     assert c.post("/v1/sessions",json={"scenarioId":sc["id"]}).status_code==404
     assert c.get(f'/v1/sessions/{s["sessionId"]}/review').status_code==404
