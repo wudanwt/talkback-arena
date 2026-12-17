@@ -18,5 +18,5 @@ export function resolve(g:Game,t:Turn,finished?:boolean):Game {
  return {...g,history,round:end?g.round:g.round+1,revision:g.revision+1,npc:t.npc,phase:end?'finished':'player',stance:Math.max(0,Math.min(100,g.stance+Math.round(((t.score??50)-50)/10))),outcome:end?'完成演练':undefined};
 }
 export function average(g:Game):number|null {
- const a=g.history.flatMap(t=>t.score===null?[]:[t.score]);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
+ const a=g.history.filter(t=>t.score!==null).map(t=>t.score as number);return a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):null;
 }
