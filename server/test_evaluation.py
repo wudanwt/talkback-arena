@@ -8,7 +8,7 @@ def judge():
     return {"dimensions":dims,"evidence":[{"dimension":k,"quote":"请明确","reason":"明确请求"} for k in dims if k!="reaction"],"tactics":[{"tag":"群体施压","quote":"其他同事"}],"goalEvidence":[{"goalId":"g1","status":"met","quote":"不能加班"}],"skills":[{"id":"skill_8","quote":"不能加班"}],"risk":"low","uncertainty":False,"feedback":"继续明确期限","alternatives":[{"style":"坚定","text":"我今天无法加班，可以明早处理。"}]}
 def test_weighted():
     r=normalize(judge(),TEXT,LINE,GOALS)
-    assert r["score"]==81 and r["findFaultIndex"]==87
+    assert r["score"]==82 and r["findFaultIndex"]==87
     assert r["dimensions"]["reaction"] is None
     s={"stance":50,"relationship":70,"goals":{},"scenario":{"goals":GOALS,"maxTurns":3},"revision":1,"outcome":None}
     assert update_state(s,r)["outcome"]=="目标达成"

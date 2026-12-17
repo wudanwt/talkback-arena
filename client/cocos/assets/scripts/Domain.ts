@@ -28,4 +28,21 @@ export function dimensionAverage(g:Game,key:Dimension):number|null{const scores=
 export type Progress={xp:number;completed:string[];skillScenes:Record<string,string[]>;dailyDate:string;dailyCount:number};
 export function emptyProgress():Progress{return {xp:0,completed:[],skillScenes:{},dailyDate:'',dailyCount:0};}
 export function levelOf(xp:number){let level=1;let rest=Math.max(0,xp);while(rest>=100+50*(level-1)){rest-=100+50*(level-1);level++;}return {level,rest,next:100+50*(level-1)};}
-export function award(p:Progress,g:Game,day:string):{progress:Progress;gain:number}{if(g.phase!=='finished'||!g.history.length||g.outcome==='主动结束')return {progress:p,gain:0};const dailyCount=p.dailyDate===day?p.dailyCount:0;const next:Progress={xp:p.xp,completed:[...p.completed],skillScenes:{...p.skillScenes},dailyDate:day,dailyCount};if(p.completed.includes(g.scenario.id)||dailyCount>=10)return {progress:next,gain:0};next.completed.push(g.scenario.id);next.dailyCount++;const gain=20+(g.outcome==='目标达成'?40:0);next.xp+=gain;for(const t of g.history){if(t.source!=='ai'||t.uncertainty||t.risk==='high')continue;for(const skill of t.skills||[]){if(!/^skill_[1-9]$/.test(skill.id)||!skill.quote||!t.text.includes(skill.quote))continue;const scenes=next.skillScenes[skill.id]||[];if(!scenes.includes(g.scenario.id))next.skillScenes[skill.id]=[...scenes,g.scenario.id];}}return {progress:next,gain};}
+export function award(p:Progress,g:Game,day:string):{progress:Progress;gain:number}{
+ if(g.phase!=='finished'||!g.history.length||g.outcome==='主动结束')return {progress:p,gain:0};
+ const dailyCount=p.dailyDate===day?p.dailyCount:0;
+ const next:Progress={xp:p.xp,completed:[...p.completed],skillScenes:{...p.skillScenes},dailyDate:day,dailyCount};
+ // A previously simulated stage can later provide genuine AI skill evidence.
+ for(const t of g.history){
+  if(t.source!=='ai'||t.uncertainty||t.risk==='high')continue;
+  for(const skill of t.skills||[]){
+   if(!/^skill_[1-9]$/.test(skill.id)||!skill.quote||!t.text.includes(skill.quote))continue;
+   const scenes=next.skillScenes[skill.id]||[];
+   if(!scenes.includes(g.scenario.id))next.skillScenes[skill.id]=[...scenes,g.scenario.id];
+  }
+ }
+ if(p.completed.includes(g.scenario.id)||dailyCount>=10)return {progress:next,gain:0};
+ next.completed.push(g.scenario.id);next.dailyCount++;
+ const gain=20+(g.outcome==='目标达成'?40:0);next.xp+=gain;
+ return {progress:next,gain};
+}

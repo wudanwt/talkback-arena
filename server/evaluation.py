@@ -4,7 +4,8 @@ import json, math, re
 ROOT=Path(__file__).resolve().parents[1]
 RUBRIC=json.loads((ROOT/"content/rubric.json").read_text())
 WEIGHTS=RUBRIC["weights"]
-SKILLS={s["id"] for s in json.loads((ROOT/"content/skills.json").read_text()) if s["branch"]!="master"}
+SKILL_DEFS=[s for s in json.loads((ROOT/"content/skills.json").read_text()) if s["branch"]!="master"]
+SKILLS={s["id"] for s in SKILL_DEFS}
 def bounded_text(x,n):
     if not isinstance(x,str) or not x.strip() or len(x)>n:raise ValueError("invalid text")
     return x
